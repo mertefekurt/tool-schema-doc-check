@@ -6,12 +6,12 @@
 
 Validate tool schema docs for examples, error cases, and auth notes. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
 
-## Input Contract 43
+## Input Contract
 
 Accepts tool schema documentation. The reader supports plain text, JSON, JSONL, and CSV so the
 tool can fit into scripts, CI jobs, and review exports.
 
-## CLI Walkthrough 43
+## CLI Walkthrough
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -20,7 +20,7 @@ tool-schema-doc-check examples/sample.txt --json --fail-on medium
 python -m tool_schema_doc_check --help
 ```
 
-## Rule Surface 43
+## Rule Surface
 
 | Rule | Severity | Meaning |
 |---|---:|---|
@@ -28,7 +28,7 @@ python -m tool_schema_doc_check --help
 | `missing-errors` | medium | error cases missing |
 | `unknown-auth` | low | auth requirements unclear |
 
-## Validation Notes 43
+## Validation Notes
 
 ```bash
 ruff check .
