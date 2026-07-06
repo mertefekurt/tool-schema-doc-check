@@ -1,48 +1,46 @@
-# tool-schema-doc-check
+# Tool Schema Doc Check
 
-> Validate tool schema docs for examples, error cases, and auth notes.
+<p align="center">
+  <img src="assets/readme-cover.svg" alt="Tool Schema Doc Check cover" width="100%" />
+</p>
 
-## CLI contract Overview
+![stack](https://img.shields.io/badge/stack-Python-7c3aed?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-0891b2?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-b45309?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-be185d?style=flat-square)
 
-Validate tool schema docs for examples, error cases, and auth notes. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
+Validate tool schema docs for examples, error cases, and auth notes.
 
-## Input Contract
+## The short version
 
-Accepts tool schema documentation. The reader supports plain text, JSON, JSONL, and CSV so the
-tool can fit into scripts, CI jobs, and review exports.
+`tool-schema-doc-check` is intentionally small: feed it a file, get deterministic findings, and decide whether the result should block a merge or just guide cleanup.
 
-## CLI Walkthrough
+## Rule surface
+
+| Rule | Severity | What it catches |
+| --- | --- | --- |
+| `missing-examples` | high | examples missing |
+| `missing-errors` | medium | error cases missing |
+| `unknown-auth` | low | auth requirements unclear |
+
+## Usage
 
 ```bash
 python -m pip install -e ".[dev]"
 tool-schema-doc-check examples/sample.txt
 tool-schema-doc-check examples/sample.txt --json --fail-on medium
-python -m tool_schema_doc_check --help
 ```
 
-## Rule Surface
+## Useful defaults
 
-| Rule | Severity | Meaning |
-|---|---:|---|
-| `missing-examples` | high | examples missing |
-| `missing-errors` | medium | error cases missing |
-| `unknown-auth` | low | auth requirements unclear |
+| Option | Reason |
+| --- | --- |
+| `--json` | machine-readable output for scripts |
+| `--fail-on medium` | stricter CI gate when warnings matter |
+| `--format auto` | let the reader detect text, CSV, JSON, or JSONL |
 
-## Validation Notes
+## Local checks
 
 ```bash
+python -m pip install -e ".[dev]"
 ruff check .
 pytest
 python -m tool_schema_doc_check --help
 ```
-
-Example risky input:
-
-```text
-schema examples missing errors none auth unknown
-```
-
-Architecture: `cli.py` handles arguments, `core.py` reads and evaluates records, and
-`rules.py` keeps the project-specific policy explicit.
-
-License: MIT.
