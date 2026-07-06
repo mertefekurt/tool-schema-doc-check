@@ -1,36 +1,33 @@
 # Tool Schema Doc Check
 
-| | |
-| --- | --- |
-| Focus | tooling reviews |
-| Command | `tool-schema-doc-check` |
-| Inputs | text, JSON, JSONL, or CSV |
-| Output | Markdown or JSON |
-
 ![Tool Schema Doc Check cover](assets/readme-cover.svg)
 
-Validate tool schema docs for examples, error cases, and auth notes. This repo keeps the work close to the terminal: clear input, predictable output, and no service to babysit.
+## Why this exists
 
-## Policy surface
+This repository turns a tiny plain text into reviewable signals for tooling reviews.
 
-| Rule | Level | Why it matters |
-| --- | --- | --- |
-| `missing-examples` | high | examples missing |
-| `missing-errors` | medium | error cases missing |
-| `unknown-auth` | low | auth requirements unclear |
+| Detail | Value |
+| --- | --- |
+| Area | data quality |
+| Entry | `tool-schema-doc-check` |
+| Input | plain text |
+| Output | terminal findings, optional JSON |
 
-## Local run
+## Finding map
+
+![Signal map](assets/readme-diagram.svg)
+
+| Signal | Level | What it flags | Fix direction |
+| --- | --- | --- | --- |
+| `missing-examples` | high | examples missing | add valid and invalid examples |
+| `missing-errors` | medium | error cases missing | document error responses |
+| `unknown-auth` | low | auth requirements unclear | document auth requirements |
+
+## Try the fixture
 
 ```bash
 git clone https://github.com/mertefekurt/tool-schema-doc-check.git
 cd tool-schema-doc-check
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 tool-schema-doc-check examples/sample.txt
-tool-schema-doc-check examples/sample.txt --json
 ```
-
-## Why the sample fails
-
-`schema examples missing errors none auth unknown` is intentionally shaped to hit the rules above, so it is useful as a quick smoke test after edits.
